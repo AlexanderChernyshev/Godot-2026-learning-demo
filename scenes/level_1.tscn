@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfl1yy1820208"]
+
+[ext_resource type="Texture2D" uid="uid://dpsd1euln0vb" path="res://textures/vesh_wandering_rpg_map.jpg" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://be4k5segd3q51" path="res://scenes/rpg_player.tscn" id="2_bswci"]
+[ext_resource type="PackedScene" uid="uid://73bktf4ma3r8" path="res://scenes/decotree_1.tscn" id="3_rus8k"]
+[ext_resource type="PackedScene" uid="uid://bsxmespscknjr" path="res://scenes/decotree_2.tscn" id="4_5xbjy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gny6"]
+size = Vector2(4, 385)
+
+[node name="level1" type="Node2D"]
+
+[node name="lvl1_map" type="Sprite2D" parent="."]
+texture = ExtResource("1_014kd")
+
+[node name="RPGPlayer" parent="." instance=ExtResource("2_bswci")]
+position = Vector2(1504, 352)
+
+[node name="decotree1" parent="." instance=ExtResource("3_rus8k")]
+position = Vector2(800, 232)
+
+[node name="decotree2" parent="." instance=ExtResource("4_5xbjy")]
+position = Vector2(800, 360)
+
+[node name="decotree3" parent="." instance=ExtResource("3_rus8k")]
+position = Vector2(800, 488)
+
+[node name="non_traversible_area" type="Node2D" parent="."]
+
+[node name="polygon_borders" type="StaticBody2D" parent="non_traversible_area"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="non_traversible_area/polygon_borders"]
+polygon = PackedVector2Array(656, 274, 658, 945, 1590, 948, 1591, 886, 1344, 885, 1344, 761, 1589, 762, 1589, 701, 1343, 702, 1344, 576, 1590, 578, 1590, 513, 1343, 517, 1343, 389, 1588, 390, 1589, 330, 1344, 329, 1345, 204, 1590, 206, 1589, 141, 657, 144, 658, 181, 431, 180, 432, -278, 84, -277, 81, -368, -148, -364, -149, -275, -225, -278, -225, 80, -330, 85, -331, -122, -1314, -130, -1297, -454, 82, -415, 571, -345, 539, 45, 1652, 61, 1654, 210, 1650.7505, 330.89203, 1650.4198, 402.2973, 1650.0502, 482.1388, 1649.4789, 605.58417, 1648.7112, 771.37305, 1647.5405, 1024.2465, 1647, 1141, 320, 1154, -1362, 1167, -1310, -148, -1217, -136, -1216.0052, 358.89713, -968, 360, -969, 481, -1215.7601, 480.86987, -1214.779, 968.8611, -638, 972, -638, 481, -886, 480, -886, 359, -368, 361, -332, 358, -333, 205, -225, 205, -225, 324, 1, 323, -2, 432, -368.16083, 429.50793, -369.6834, 1077.8135, 320.21576, 1076.0089, 322, 431, 124, 431, 124, 323, 433.21738, 322.13425, 434, 274)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="non_traversible_area/polygon_borders"]
+polygon = PackedVector2Array(9, -24, 9, -175, -148, -175, -148, -280, -153, -280, -152, -23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="non_traversible_area/polygon_borders"]
+position = Vector2(83, -174.5)
+shape = SubResource("RectangleShape2D_7gny6")

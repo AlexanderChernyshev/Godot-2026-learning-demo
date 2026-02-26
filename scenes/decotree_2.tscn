@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsxmespscknjr"]
+
+[ext_resource type="Texture2D" uid="uid://djjljyqx8chbc" path="res://textures/decotree2.png" id="1_lrelj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrelj"]
+size = Vector2(67, 83)
+
+[node name="decotree2" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lrelj")
+offset = Vector2(-29, -99)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 9.5)
+shape = SubResource("RectangleShape2D_lrelj")
